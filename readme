@@ -1,0 +1,125 @@
+http://localhost:8000/api.php	GET	—
+Get Single Item	http://localhost:8000/api.php?id=ID	GET	—
+Add Item	http://localhost:8000/api.php	POST	{name, description}
+Update Item	http://localhost:8000/api.php?id=ID	PUT	{name, description}
+Delete Item	http://localhost:8000/api.php?
+
+
+
+Get All Items
+
+URL:
+
+http://localhost:8000/api.php
+
+
+Method: GET
+
+Example using fetch in React or Postman:
+
+fetch("http://localhost:8000/api.php")
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+2️⃣ Get Single Item
+
+URL:
+
+http://localhost:8000/api.php?id=1
+
+
+Method: GET
+
+Example:
+
+fetch("http://localhost:8000/api.php?id=1")
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+
+Replace 1 with the ID of the item you want to fetch.
+
+3️⃣ Add Item
+
+URL:
+
+http://localhost:8000/api.php
+
+
+Method: POST
+
+Body (JSON):
+
+{
+  "name": "New Item",
+  "description": "This is a new item"
+}
+
+
+Example using fetch:
+
+fetch("http://localhost:8000/api.php", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "New Item", description: "This is a new item" })
+})
+.then(res => res.json())
+.then(data => console.log(data));
+
+4️⃣ Update Item
+
+URL:
+
+http://localhost:8000/api.php?id=1
+
+
+Method: PUT
+
+Body (JSON):
+
+{
+  "name": "Updated Item",
+  "description": "Updated description"
+}
+
+
+Example using fetch:
+
+fetch("http://localhost:8000/api.php?id=1", {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Updated Item", description: "Updated description" })
+})
+.then(res => res.json())
+.then(data => console.log(data));
+
+
+Replace 1 with the ID of the item you want to update.
+
+5️⃣ Delete Item
+
+URL:
+
+http://localhost:8000/api.php?id=1
+
+
+Method: DELETE
+
+Example using fetch:
+
+fetch("http://localhost:8000/api.php?id=1", {
+  method: "DELETE"
+})
+.then(res => res.json())
+.then(data => console.log(data));
+
+
+Replace 1 with the ID of the item you want to delete.
+
+✅ Summary Table
+Operation	URL	Method	Body (JSON)
+Get All Items	http://localhost:8000/api.php	GET	—
+Get Single Item	http://localhost:8000/api.php?id=ID	GET	—
+Add Item	http://localhost:8000/api.php	POST	{name, description}
+Update Item	http://localhost:8000/api.php?id=ID	PUT	{name, description}
+Delete Item	http://localhost:8000/api.php?id=ID	DELETE	—
